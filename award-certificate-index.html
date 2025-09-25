@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>世界第一好教官奖状</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+        
+        body {
+            font-family: 'SimSun', 'STKaiti', serif;
+            background: #0a0a0a;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #e0d0b8;
+            overflow-y: auto;
+        }
+        
+        .universe {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 5s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+        
+        .certificate-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            min-height: auto;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(120, 80, 40, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(160, 120, 60, 0.1) 0%, transparent 50%),
+                linear-gradient(135deg, rgba(20, 15, 10, 0.9) 0%, rgba(40, 30, 15, 0.9) 100%);
+            border: 1px solid transparent;
+            padding: 70px 60px;
+            text-align: center;
+            box-shadow: 
+                0 0 50px rgba(180, 150, 100, 0.2),
+                inset 0 0 100px rgba(120, 90, 50, 0.1);
+            backdrop-filter: blur(5px);
+            z-index: 1;
+            overflow: visible;
+            margin: 20px 0;
+        }
+        
+        .certificate-container::before {
+            content: "";
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 1px solid rgba(180, 150, 100, 0.3);
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .gold-border {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 40%, rgba(212, 175, 55, 0.3) 50%, transparent 60%);
+            background-size: 300% 300%;
+            animation: borderGlow 8s infinite linear;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        @keyframes borderGlow {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 300% 300%; }
+        }
+        
+        .wisdom-symbols {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            opacity: 0.03;
+            pointer-events: none;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.5) 2px, transparent 3px),
+                radial-gradient(circle at 80% 30%, rgba(212, 175, 55, 0.5) 2px, transparent 3px),
+                radial-gradient(circle at 40% 70%, rgba(212, 175, 55, 0.5) 2px, transparent 3px),
+                radial-gradient(circle at 60% 10%, rgba(212, 175, 55, 0.5) 2px, transparent 3px);
+            background-size: 200px 200px;
+        }
+        
+        .certificate-header {
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .certificate-title {
+            font-size: 52px;
+            font-weight: bold;
+            color: #d4af37;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+            margin-bottom: 15px;
+            letter-spacing: 15px;
+            position: relative;
+            display: inline-block;
+            padding: 0 20px;
+        }
+        
+        .certificate-title::before, .certificate-title::after {
+            content: "✦";
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #d4af37;
+            font-size: 24px;
+            opacity: 0.7;
+        }
+        
+        .certificate-title::before {
+            left: -10px;
+        }
+        
+        .certificate-title::after {
+            right: -10px;
+        }
+        
+        .certificate-subtitle {
+            font-size: 18px;
+            color: #b89446;
+            margin-bottom: 40px;
+            font-style: italic;
+            letter-spacing: 5px;
+        }
+        
+        .certificate-content {
+            font-size: 22px;
+            line-height: 2;
+            color: #e0d0b8;
+            margin: 50px 0;
+            padding: 0 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .honoree-name {
+            font-size: 42px;
+            font-weight: bold;
+            color: #d4af37;
+            margin: 40px 0;
+            display: block;
+            text-align: center;
+            padding: 15px 30px;
+            position: relative;
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+            background: linear-gradient(to right, transparent, rgba(212, 175, 55, 0.1), transparent);
+        }
+        
+        .honoree-name::before, .honoree-name::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        }
+        
+        .honoree-name::before {
+            left: 0;
+        }
+        
+        .honoree-name::after {
+            right: 0;
+        }
+        
+        .award-title {
+            font-size: 36px;
+            font-weight: bold;
+            color: #d4af37;
+            margin: 40px 0;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+            position: relative;
+            display: inline-block;
+            padding: 10px 30px;
+        }
+        
+        .award-title::before, .award-title::after {
+            content: "❖";
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #d4af37;
+            font-size: 20px;
+            opacity: 0.7;
+        }
+        
+        .award-title::before {
+            left: 0;
+        }
+        
+        .award-title::after {
+            right: 0;
+        }
+        
+        .philosophy-text {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #b89446;
+            margin: 40px 0;
+            padding: 30px;
+            text-align: center;
+            font-style: italic;
+            border-top: 1px solid rgba(180, 150, 100, 0.3);
+            border-bottom: 1px solid rgba(180, 150, 100, 0.3);
+            position: relative;
+        }
+        
+        .philosophy-text::before, .philosophy-text::after {
+            content: """;
+            position: absolute;
+            font-size: 60px;
+            color: rgba(180, 150, 100, 0.2);
+            font-family: serif;
+        }
+        
+        .philosophy-text::before {
+            top: 10px;
+            left: 20px;
+        }
+        
+        .philosophy-text::after {
+            bottom: -30px;
+            right: 20px;
+            transform: rotate(180deg);
+        }
+        
+        .special-mention {
+            font-size: 20px;
+            line-height: 1.8;
+            color: #e0d0b8;
+            margin: 30px 0;
+            padding: 20px;
+            text-align: center;
+            background: linear-gradient(to right, transparent, rgba(212, 175, 55, 0.05), transparent);
+            border-radius: 10px;
+            position: relative;
+        }
+        
+        .certificate-footer {
+            margin-top: 60px;
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+        }
+        
+        .issuer, .date {
+            font-size: 18px;
+            color: #b89446;
+            font-weight: bold;
+            position: relative;
+            padding: 15px 25px;
+        }
+        
+        .seal {
+            position: absolute;
+            bottom: 50px;
+            right: 70px;
+            width: 140px;
+            height: 140px;
+            border: 2px solid rgba(212, 175, 55, 0.5);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, rgba(20, 15, 10, 0.9) 0%, rgba(40, 30, 15, 0.9) 100%);
+            font-size: 16px;
+            color: #d4af37;
+            transform: rotate(-15deg);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+            overflow: hidden;
+        }
+        
+        .seal::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+        }
+        
+        .seal-inner {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+        
+        .seal-symbol {
+            font-size: 30px;
+            margin-bottom: 5px;
+        }
+        
+        .ribbon {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 50px;
+            background: linear-gradient(45deg, rgba(180, 150, 100, 0.8), rgba(212, 175, 55, 0.8), rgba(180, 150, 100, 0.8));
+            clip-path: polygon(0 0, 100% 0, 95% 100%, 5% 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #0a0a0a;
+            font-weight: bold;
+            font-size: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+            letter-spacing: 5px;
+        }
+        
+        .light-beam {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+            animation: beamPulse 10s infinite alternate;
+        }
+        
+        @keyframes beamPulse {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.7; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 2s ease forwards;
+        }
+        
+        .delay-1 { animation-delay: 0.5s; opacity: 0; }
+        .delay-2 { animation-delay: 1s; opacity: 0; }
+        .delay-3 { animation-delay: 1.5s; opacity: 0; }
+        .delay-4 { animation-delay: 2s; opacity: 0; }
+        
+        /* 响应式设计优化 */
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 10px;
+                align-items: flex-start;
+            }
+            
+            .certificate-container {
+                padding: 40px 30px;
+                max-width: 100%;
+            }
+            
+            .certificate-title {
+                font-size: 36px;
+                letter-spacing: 10px;
+            }
+            
+            .certificate-content {
+                font-size: 18px;
+                padding: 0 15px;
+                margin: 30px 0;
+            }
+            
+            .honoree-name {
+                font-size: 32px;
+                margin: 30px 0;
+            }
+            
+            .award-title {
+                font-size: 28px;
+                margin: 30px 0;
+            }
+            
+            .philosophy-text {
+                margin: 30px 0;
+                padding: 20px;
+            }
+            
+            .special-mention {
+                font-size: 18px;
+                padding: 15px;
+            }
+            
+            .seal {
+                width: 100px;
+                height: 100px;
+                font-size: 14px;
+                bottom: 30px;
+                right: 40px;
+                position: relative;
+                margin: 30px auto;
+                transform: rotate(-15deg);
+            }
+            
+            .certificate-footer {
+                flex-direction: column;
+                gap: 20px;
+                align-items: center;
+                margin-top: 40px;
+            }
+            
+            .ribbon {
+                width: 250px;
+                height: 45px;
+                font-size: 18px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .certificate-container {
+                padding: 30px 20px;
+            }
+            
+            .certificate-title {
+                font-size: 28px;
+                letter-spacing: 5px;
+            }
+            
+            .certificate-content {
+                font-size: 16px;
+                line-height: 1.6;
+            }
+            
+            .honoree-name {
+                font-size: 26px;
+            }
+            
+            .award-title {
+                font-size: 22px;
+            }
+            
+            .philosophy-text {
+                font-size: 16px;
+                padding: 15px;
+            }
+            
+            .special-mention {
+                font-size: 16px;
+                padding: 10px;
+            }
+            
+            .seal {
+                width: 80px;
+                height: 80px;
+                font-size: 12px;
+            }
+            
+            .ribbon {
+                width: 200px;
+                height: 40px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="universe" id="universe"></div>
+    
+    <div class="certificate-container" id="certificate">
+        <div class="gold-border"></div>
+        <div class="wisdom-symbols"></div>
+        <div class="light-beam"></div>
+        
+        <div class="ribbon">至高荣誉</div>
+        
+        <div class="certificate-header fade-in">
+            <h1 class="certificate-title">奖 状</h1>
+            <p class="certificate-subtitle">CERTIFICATE OF EXCELLENCE</p>
+        </div>
+        
+        <div class="certificate-content">
+            <p class="fade-in delay-1">特授予</p>
+            
+            <span class="honoree-name fade-in delay-2">阿龙教官</span>
+            
+            <p class="fade-in delay-2">以表彰您在军训之旅中对三营一连的小公主们的悉心照顾与陪伴</p>
+            
+            <p class="fade-in delay-3">恭喜您被评为</p>
+            
+            <p class="award-title fade-in delay-3">世界第一好教官</p>
+            
+            <div class="philosophy-text fade-in delay-4">
+                <p>军训教育不仅是技能的传授，更是灵魂的点燃</p>
+                <p>您以耐心为土壤，以智慧为阳光，培育我们成长</p>
+                <p>这份荣誉，是对您军训教育理念的最高认可</p>
+            </div>
+            
+            <div class="special-mention fade-in delay-4">
+                <p>感谢您在烈日下的坚守，风雨中的陪伴</p>
+                <p>您的每一个微笑与激励，都是我们坚持下去的动力</p>
+            </div>
+            
+            <p class="fade-in delay-4">您的专业素养与无私奉献精神</p>
+            <p class="fade-in delay-4">赢得了全体学员的高度赞誉与深深敬意</p>
+        </div>
+        
+        <div class="certificate-footer fade-in">
+            <div class="issuer">
+                <p>颁发单位：三营一连的小公主们</p>
+            </div>
+            <div class="date">
+                <p>颁发日期：<span id="current-date">2023年11月</span></p>
+            </div>
+        </div>
+        
+        <div class="seal">
+            <div class="seal-inner">
+                <div class="seal-symbol">✦</div>
+                <div>荣誉之印</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 创建星空背景
+        function createStars() {
+            const universe = document.getElementById('universe');
+            const starCount = 200;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = Math.random() * 3 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 5 + 's';
+                star.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                
+                universe.appendChild(star);
+            }
+        }
+        
+        // 设置当前日期
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = now.getMonth() + 1;
+        document.getElementById('current-date').textContent = `${year}年${month}月`;
+        
+        // 添加渐入动画
+        document.addEventListener('DOMContentLoaded', function() {
+            createStars();
+            
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach(el => {
+                el.style.animationPlayState = 'running';
+            });
+            
+            // 确保页面加载后滚动到顶部
+            window.scrollTo(0, 0);
+        });
+        
+        // 点击效果 - 金色粒子
+        document.getElementById('certificate').addEventListener('click', function() {
+            // 点击反馈
+            this.style.transform = 'scale(0.99)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 150);
+            
+            // 创建金色粒子效果
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.width = '4px';
+                particle.style.height = '4px';
+                particle.style.backgroundColor = '#d4af37';
+                particle.style.borderRadius = '50%';
+                particle.style.left = '50%';
+                particle.style.top = '50%';
+                particle.style.boxShadow = '0 0 6px #d4af37';
+                particle.style.opacity = '0';
+                particle.style.transition = 'all 1s';
+                particle.style.zIndex = '100';
+                
+                this.appendChild(particle);
+                
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 100 + 50;
+                const x = Math.cos(angle) * distance;
+                const y = Math.sin(angle) * distance;
+                
+                setTimeout(() => {
+                    particle.style.opacity = '1';
+                    particle.style.transform = `translate(${x}px, ${y}px)`;
+                }, 10);
+                
+                setTimeout(() => {
+                    particle.style.opacity = '0';
+                }, 800);
+                
+                setTimeout(() => {
+                    particle.remove();
+                }, 1500);
+            }
+        });
+        
+        // 窗口大小变化时重新调整布局
+        window.addEventListener('resize', function() {
+            // 确保内容始终可见
+            document.body.scrollTop = 0;
+            document.documentElement.scrollTop = 0;
+        });
+    </script>
+</body>
+</html>
